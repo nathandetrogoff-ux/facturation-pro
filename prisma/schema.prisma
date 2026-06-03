@@ -1,0 +1,189 @@
+// Schéma FacturaPro — SQLite
+
+
+
+generator client {
+
+  provider = "prisma-client-js"
+
+}
+
+
+
+datasource db {
+
+  provider = "sqlite"
+
+  url      = env("DATABASE_URL")
+
+}
+
+
+
+/// Configuration globale (instance unique, équivalent « utilisateur » sans auth).
+
+model AppSettings {
+
+  id                       String    @id @default("default")
+
+  calendarToken            String    @unique
+
+  calendarFeedEnabled      Boolean   @default(true)
+
+  calendarFiltersJson      String    @default("{}")
+
+  depensesSnapshotJson     String?
+
+  calendarLastSyncAt       DateTime?
+
+  calendarLastSyncUserAgent String?
+
+  createdAt                DateTime  @default(now())
+
+  updatedAt                DateTime  @updatedAt
+
+}
+
+
+
+model CalendarReminder {
+
+  id          String   @id @default(cuid())
+
+  title       String
+
+  date        String
+
+  time        String?
+
+  description String?
+
+  allDay      Boolean  @default(true)
+
+  createdAt   DateTime @default(now())
+
+  updatedAt   DateTime @updatedAt
+
+
+
+  @@index([date])
+
+}
+
+
+
+model CalendarFeedAccessLog {
+
+  id         String   @id @default(cuid())
+
+  accessedAt DateTime @default(now())
+
+  userAgent  String?
+
+  ip         String?
+
+  tokenId    String?
+
+
+
+  @@index([accessedAt])
+
+}
+
+
+
+model Client {
+
+  id        String    @id @default(cuid())
+
+  nom       String
+
+  email     String    @unique
+
+  telephone String?
+
+  adresse    String?
+
+  ville      String?
+
+  codePostal String?
+
+  createdAt  DateTime  @default(now())
+
+  updatedAt DateTime  @updatedAt
+
+  devis     Devis[]
+
+  factures  Facture[]
+
+}
+
+
+
+model Devis {
+
+  id          String   @id @default(cuid())
+
+  numero      String   @unique
+
+  clientId    String
+
+  date        DateTime
+
+  montant     Float
+
+  statut      String
+
+  description String?
+
+  createdAt   DateTime @default(now())
+
+  updatedAt   DateTime @updatedAt
+
+  client      Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+
+
+  @@index([clientId])
+
+  @@index([statut])
+
+}
+
+
+
+model Facture {
+
+  id           String   @id @default(cuid())
+
+  numero       String   @unique
+
+  clientId     String
+
+  date         DateTime
+
+  montant      Float
+
+  statut       String
+
+  dateEcheance    DateTime
+
+  description     String?
+
+  derniereRelance DateTime?
+
+  createdAt       DateTime  @default(now())
+
+  updatedAt       DateTime  @updatedAt
+
+  client       Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+
+
+  @@index([clientId])
+
+  @@index([statut])
+
+}
+
+

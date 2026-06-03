@@ -1,0 +1,93 @@
+/* Styles react-big-calendar — import local (sans modifier globals.css) */
+@import "react-big-calendar/lib/css/react-big-calendar.css";
+
+.facturapro-calendar .rbc-calendar {
+  font-family: inherit;
+  min-height: 520px;
+}
+
+.facturapro-calendar .rbc-toolbar {
+  display: none;
+}
+
+.facturapro-calendar .rbc-header {
+  padding: 10px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: hsl(var(--muted-foreground));
+  border-bottom: 1px solid hsl(var(--border) / 0.8);
+}
+
+.facturapro-calendar .rbc-month-view,
+.facturapro-calendar .rbc-time-view {
+  border: 1px solid hsl(var(--border) / 0.8);
+  border-radius: 12px;
+  overflow: hidden;
+  background: hsl(var(--card));
+}
+
+.facturapro-calendar .rbc-day-bg + .rbc-day-bg,
+.facturapro-calendar .rbc-month-row + .rbc-month-row {
+  border-color: hsl(var(--border) / 0.5);
+}
+
+.facturapro-calendar .rbc-off-range-bg {
+  background: hsl(var(--muted) / 0.35);
+}
+
+.facturapro-calendar .rbc-today {
+  background: hsl(239 84% 67% / 0.06);
+}
+
+.facturapro-calendar .rbc-event {
+  border-radius: 6px;
+  border: none;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+
+.facturapro-calendar .rbc-event:focus {
+  outline: 2px solid hsl(239 84% 67% / 0.5);
+  outline-offset: 1px;
+}
+
+.facturapro-calendar .rbc-slot-selection {
+  background: hsl(239 84% 67% / 0.12);
+}
+
+.facturapro-calendar .rbc-time-slot {
+  border-color: hsl(var(--border) / 0.35);
+}
+
+.facturapro-calendar .rbc-time-header-content {
+  border-left: 1px solid hsl(var(--border) / 0.5);
+}
+
+.facturapro-calendar .rbc-allday-cell {
+  border-bottom: 1px solid hsl(var(--border) / 0.5);
+}
+
+.facturapro-calendar .rbc-show-more {
+  color: hsl(239 84% 55%);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.facturapro-calendar-view-enter {
+  animation: calendar-fade-in 0.22s ease-out;
+}
+
+@keyframes calendar-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

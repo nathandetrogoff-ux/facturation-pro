@@ -1,0 +1,60 @@
+-- CreateTable
+CREATE TABLE "Client" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "nom" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "telephone" TEXT,
+    "adresse" TEXT,
+    "ville" TEXT,
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" DATETIME NOT NULL
+);
+
+-- CreateTable
+CREATE TABLE "Devis" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "numero" TEXT NOT NULL,
+    "clientId" TEXT NOT NULL,
+    "date" DATETIME NOT NULL,
+    "montant" REAL NOT NULL,
+    "statut" TEXT NOT NULL,
+    "description" TEXT,
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" DATETIME NOT NULL,
+    CONSTRAINT "Devis_clientId_fkey" FOREIGN KEY ("clientId") REFERENCES "Client" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- CreateTable
+CREATE TABLE "Facture" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "numero" TEXT NOT NULL,
+    "clientId" TEXT NOT NULL,
+    "date" DATETIME NOT NULL,
+    "montant" REAL NOT NULL,
+    "statut" TEXT NOT NULL,
+    "dateEcheance" DATETIME NOT NULL,
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" DATETIME NOT NULL,
+    CONSTRAINT "Facture_clientId_fkey" FOREIGN KEY ("clientId") REFERENCES "Client" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- CreateIndex
+CREATE UNIQUE INDEX "Client_email_key" ON "Client"("email");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "Devis_numero_key" ON "Devis"("numero");
+
+-- CreateIndex
+CREATE INDEX "Devis_clientId_idx" ON "Devis"("clientId");
+
+-- CreateIndex
+CREATE INDEX "Devis_statut_idx" ON "Devis"("statut");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "Facture_numero_key" ON "Facture"("numero");
+
+-- CreateIndex
+CREATE INDEX "Facture_clientId_idx" ON "Facture"("clientId");
+
+-- CreateIndex
+CREATE INDEX "Facture_statut_idx" ON "Facture"("statut");
